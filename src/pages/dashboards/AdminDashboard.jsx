@@ -102,8 +102,24 @@ export default function AdminDashboard() {
                 Open →
               </Link>
             </li>
-            <li>• Waste collection &amp; recycling (Soon)</li>
-            <li>• Sustainability initiatives (Soon)</li>
+            <li className="flex items-center justify-between">
+              <span>• Waste collection &amp; recycling</span>
+              <Link to="/app/admin/waste" className="font-medium text-forest-600 hover:underline">
+                Open →
+              </Link>
+            </li>
+            <li className="flex items-center justify-between">
+              <span>• Sustainability challenges &amp; ID cards</span>
+              <Link to="/app/admin/initiatives" className="font-medium text-forest-600 hover:underline">
+                Open →
+              </Link>
+            </li>
+            <li className="flex items-center justify-between">
+              <span>• Latveria resource control signals</span>
+              <Link to="/app/admin/control" className="font-medium text-forest-600 hover:underline">
+                Open →
+              </Link>
+            </li>
           </ul>
         </Card>
       </div>

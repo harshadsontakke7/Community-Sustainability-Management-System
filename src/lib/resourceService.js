@@ -231,10 +231,31 @@ export async function addBill(userId, payload) {
   }
 
   const state = loadDemoState();
-  const created = { id: `bill_${Date.now()}`, ...payload };
+  const created = { id: `bill_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`, ...payload };
   state.bills.push(created);
   saveDemoState(state);
   return created;
+}
+
+export async function updateBill(billId, patch) {
+  const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-/i.test(billId);
+  if (isUuid) {
+    const sb = await trySupabase(() =>
+      supabase.from('resource_bills').update(patch).eq('id', billId).select().single()
+    );
+    if (sb.ok && sb.data) return sb.data;
+  }
+  const state = loadDemoState();
+  let updated = null;
+  state.bills = state.bills.map((b) => {
+    if (b.id === billId) {
+      updated = { ...b, ...patch };
+      return updated;
+    }
+    return b;
+  });
+  saveDemoState(state);
+  return updated;
 }
 
 export async function deleteBill(billId) {

@@ -91,17 +91,6 @@ export function AuthProvider({ children }) {
     return data;
   }, []);
 
-  const verifyOtp = useCallback(async ({ email, token }) => {
-    const { data, error } = await supabase.auth.verifyOtp({ email, token, type: 'signup' });
-    if (error) throw error;
-    return data;
-  }, []);
-
-  const resendOtp = useCallback(async (email) => {
-    const { error } = await supabase.auth.resend({ type: 'signup', email });
-    if (error) throw error;
-  }, []);
-
   const signOut = useCallback(async () => {
     const { error } = await supabase.auth.signOut();
     if (error) throw error;
@@ -141,13 +130,11 @@ export function AuthProvider({ children }) {
       loading: initializing || (Boolean(userId) && resolvedFor !== userId),
       signUp,
       signIn,
-      verifyOtp,
-      resendOtp,
       signOut,
       resetPassword,
       updateProfile,
     }),
-    [session, user, userId, profile, initializing, resolvedFor, signUp, signIn, verifyOtp, resendOtp, signOut, resetPassword, updateProfile]
+    [session, user, userId, profile, initializing, resolvedFor, signUp, signIn, signOut, resetPassword, updateProfile]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

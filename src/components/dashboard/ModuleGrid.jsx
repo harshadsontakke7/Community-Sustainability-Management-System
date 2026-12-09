@@ -1,11 +1,12 @@
-import { Droplets, Leaf, Trash2, Zap } from 'lucide-react';
+import { Activity, Droplets, Leaf, Trash2, Zap } from 'lucide-react';
 import Badge from '../ui/Badge';
 
 const MODULES = [
-  { icon: Trash2, title: 'Waste management', text: 'Pickup scheduling, segregation tracking and recycling stats.', soon: true },
+  { icon: Trash2, title: 'Waste management', text: 'Pickup scheduling, segregation tracking and recycling stats.', soon: false },
   { icon: Droplets, title: 'Water monitoring', text: 'Consumption trends, state unit calibration and conservation targets.', soon: false },
   { icon: Zap, title: 'Electricity tracking', text: 'Monthly & bi-monthly usage insights, cohort comparison and limits.', soon: false },
-  { icon: Leaf, title: 'Sustainability initiatives', text: 'Community drives, challenges and participation.', soon: true },
+  { icon: Leaf, title: 'Sustainability initiatives', text: 'Community challenges, predefined point rules, rankings and JSON ID card.', soon: false },
+  { icon: Activity, title: 'Latveria resource control', text: 'Live water & energy stability signals, sustainability levels and target alerts.', soon: false },
 ];
 
 export default function ModuleGrid({ items = MODULES }) {

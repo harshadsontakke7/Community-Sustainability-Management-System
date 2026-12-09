@@ -46,7 +46,7 @@ Supabase → **Authentication → URL Configuration**:
 - [ ] `supabase/schema.sql` has been run in the Supabase SQL Editor
 - [ ] Both env vars are set in Vercel (redeploy after changing them; Vite bakes them in at build time)
 - [ ] Site URL and Redirect URLs updated in Supabase
-- [ ] For demos, "Confirm email" is disabled in Authentication → Providers → Email
+- [ ] "Confirm email" is turned OFF in Authentication → Providers → Email
 - [ ] First admin created: `update public.profiles set role = 'admin' where email = 'you@example.com';`
 - [ ] Test register → login → dashboard → refresh on a deep link → sign out
 

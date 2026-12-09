@@ -7,6 +7,7 @@ import {
   Gauge,
   Home,
   Info,
+  Pencil,
   Plus,
   Trash2,
   TrendingDown,
@@ -39,6 +40,7 @@ import {
   listBillsForEntity,
   listEntities,
   setUserLimit,
+  updateBill,
 } from '../../lib/resourceService';
 import ResourceProgressGauge from './ResourceProgressGauge';
 import ResourceHistoryChart from './ResourceHistoryChart';
@@ -77,6 +79,8 @@ export default function ResourceMonitorView({ resourceType }) {
     is_individual_meter: true,
   });
   const [savingBill, setSavingBill] = useState(false);
+  const [editingBillId, setEditingBillId] = useState(null);
+  const [editingValue, setEditingValue] = useState('');
 
   const selectedEntity = useMemo(
     () => entities.find((e) => e.id === selectedId) || null,
@@ -222,6 +226,22 @@ export default function ResourceMonitorView({ resourceType }) {
       toast.success('Bill removed.');
     } catch (err) {
       toast.error(err.message || 'Failed to remove bill');
+    }
+  }
+
+  async function handleSaveCorrection(billId) {
+    const val = Number(editingValue);
+    if (!Number.isFinite(val) || val < 0) {
+      toast.error('Please enter a valid non-negative reading.');
+      return;
+    }
+    try {
+      const updated = await updateBill(billId, { billed_value: val });
+      setBills((prev) => prev.map((b) => (b.id === billId ? updated || { ...b, billed_value: val } : b)));
+      setEditingBillId(null);
+      toast.success('Bill corrected — indicators updated.');
+    } catch (err) {
+      toast.error(err.message || 'Failed to update bill');
     }
   }
 
@@ -576,11 +596,39 @@ export default function ResourceMonitorView({ resourceType }) {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-line">
-                    {sortedBills.slice(0, 12).map((b) => (
+                    {sortedBills.map((b) => (
                       <tr key={b.id} className="hover:bg-canvas">
                         <td className="py-3 pr-4 font-medium text-ink">{b.billing_month}</td>
                         <td className="py-3 pr-4 text-ink-soft">
-                          {b.billed_value} {b.bill_unit}
+                          {editingBillId === b.id ? (
+                            <div className="flex items-center gap-2">
+                              <input
+                                type="number"
+                                step="any"
+                                min="0"
+                                className="input h-8 w-28 py-1 text-xs"
+                                value={editingValue}
+                                onChange={(e) => setEditingValue(e.target.value)}
+                              />
+                              <span className="text-xs text-ink-muted">{b.bill_unit}</span>
+                              <button
+                                type="button"
+                                onClick={() => handleSaveCorrection(b.id)}
+                                className="rounded-lg bg-forest-600 px-2.5 py-1 text-xs font-medium text-white hover:bg-forest-700"
+                              >
+                                Save
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => setEditingBillId(null)}
+                                className="rounded-lg border border-line px-2 py-1 text-xs text-ink-soft hover:bg-canvas"
+                              >
+                                Cancel
+                              </button>
+                            </div>
+                          ) : (
+                            `${b.billed_value} ${b.bill_unit}`
+                          )}
                         </td>
                         <td className="py-3 pr-4">
                           <Badge tone="neutral">{b.source_tag || 'primary'}</Badge>
@@ -589,6 +637,17 @@ export default function ResourceMonitorView({ resourceType }) {
                           {b.billing_days === 60 ? 'Bi-monthly (60d)' : 'Monthly (30d)'}
                         </td>
                         <td className="py-3 text-right">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setEditingBillId(b.id);
+                              setEditingValue(String(b.billed_value));
+                            }}
+                            className="mr-1 inline-flex items-center gap-1 rounded-lg p-1.5 text-ink-muted transition-colors hover:bg-forest-50 hover:text-forest-700"
+                            title="Correct reading"
+                          >
+                            <Pencil className="h-4 w-4" />
+                          </button>
                           <button
                             type="button"
                             onClick={() => handleDeleteBill(b.id)}
