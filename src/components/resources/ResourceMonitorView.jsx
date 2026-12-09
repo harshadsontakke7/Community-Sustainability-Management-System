@@ -596,7 +596,7 @@ export default function ResourceMonitorView({ resourceType }) {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-line">
-                    {sortedBills.slice(0, 12).map((b) => (
+                    {sortedBills.map((b) => (
                       <tr key={b.id} className="hover:bg-canvas">
                         <td className="py-3 pr-4 font-medium text-ink">{b.billing_month}</td>
                         <td className="py-3 pr-4 text-ink-soft">

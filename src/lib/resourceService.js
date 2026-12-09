@@ -231,7 +231,7 @@ export async function addBill(userId, payload) {
   }
 
   const state = loadDemoState();
-  const created = { id: `bill_${Date.now()}`, ...payload };
+  const created = { id: `bill_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`, ...payload };
   state.bills.push(created);
   saveDemoState(state);
   return created;

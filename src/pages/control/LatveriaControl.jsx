@@ -5,19 +5,25 @@ import {
   AlertTriangle,
   Droplets,
   Pencil,
+  Plus,
   ShieldAlert,
   ShieldCheck,
+  Trash2,
   Zap,
 } from 'lucide-react';
 import PageHeader from '../../components/layout/PageHeader';
 import Card from '../../components/ui/Card';
 import StatCard from '../../components/ui/StatCard';
 import Badge from '../../components/ui/Badge';
+import Button from '../../components/ui/Button';
 import Spinner from '../../components/ui/Spinner';
 import LatveriaControlChart from '../../components/control/LatveriaControlChart';
 import { useAuth } from '../../context/AuthContext';
 import { evaluateControlSignals } from '../../lib/controlProcessor';
+import { SOURCE_TAGS, UNIT_TO_CANONICAL, getStateBillConfig } from '../../lib/resourceUnits';
 import {
+  addBill,
+  deleteBill,
   getUserLimit,
   listBillsForEntity,
   listEntities,
@@ -47,6 +53,14 @@ export default function LatveriaControl() {
 
   const [editingBillId, setEditingBillId] = useState(null);
   const [editingValue, setEditingValue] = useState('');
+  const [newBill, setNewBill] = useState({
+    resource_type: 'electricity',
+    billing_month: '2026-12',
+    billed_value: '',
+    bill_unit: 'Units',
+    source_tag: 'grid',
+  });
+  const [savingBill, setSavingBill] = useState(false);
 
   const selectedEntity = useMemo(
     () => entities.find((e) => e.id === selectedId) || null,
@@ -122,6 +136,61 @@ export default function LatveriaControl() {
       toast.success('Record corrected — Latveria indicators updated.');
     } catch (err) {
       toast.error(err.message || 'Could not update consumption record');
+    }
+  }
+
+  function handleResourceChange(nextType) {
+    const cfg = selectedEntity ? getStateBillConfig(selectedEntity.state_code, nextType) : null;
+    setNewBill((prev) => ({
+      ...prev,
+      resource_type: nextType,
+      bill_unit: cfg ? cfg.billUnit : nextType === 'electricity' ? 'Units' : 'kL',
+      source_tag: nextType === 'electricity' ? 'grid' : 'municipal',
+    }));
+  }
+
+  async function handleAddBill(e) {
+    e.preventDefault();
+    if (!selectedEntity) return;
+    const val = Number(newBill.billed_value);
+    if (!Number.isFinite(val) || val < 0 || val > 1_000_000_000) {
+      toast.error('Please enter a valid non-negative bill reading.');
+      return;
+    }
+    if (!/^\d{4}-\d{2}$/.test(newBill.billing_month)) {
+      toast.error('Billing month must be YYYY-MM.');
+      return;
+    }
+    setSavingBill(true);
+    try {
+      const cfg = getStateBillConfig(selectedEntity.state_code, newBill.resource_type);
+      const created = await addBill(user?.id, {
+        entity_id: selectedEntity.id,
+        resource_type: newBill.resource_type,
+        billing_month: newBill.billing_month,
+        billed_value: val,
+        bill_unit: newBill.bill_unit || cfg.billUnit,
+        billing_days: cfg.billingCycle === 'bimonthly' ? 60 : 30,
+        source_tag: newBill.source_tag,
+        is_individual_meter: selectedEntity.entity_type === 'household',
+      });
+      setBills((prev) => [created, ...prev]);
+      setNewBill((prev) => ({ ...prev, billed_value: '' }));
+      toast.success('Bill added — stats and graphs updated.');
+    } catch (err) {
+      toast.error(err.message || 'Could not add bill');
+    } finally {
+      setSavingBill(false);
+    }
+  }
+
+  async function handleDeleteBill(billId) {
+    try {
+      await deleteBill(billId);
+      setBills((prev) => prev.filter((b) => b.id !== billId));
+      toast.success('Bill subtracted — stats and graphs updated.');
+    } catch (err) {
+      toast.error(err.message || 'Could not remove bill');
     }
   }
 
@@ -236,17 +305,84 @@ export default function LatveriaControl() {
 
           <Card
             className="mt-6"
-            title="Correct Consumption Records"
-            description="Edit any recorded value below to verify that stability indicators and warnings recompute immediately."
+            title="Add or Subtract Water & Electricity Bills"
+            description="Adding, correcting, or subtracting any bill immediately updates stability stats, warnings, and graphs."
           >
+            <form onSubmit={handleAddBill} className="mb-5 grid gap-3 rounded-xl border border-line bg-canvas p-4 sm:grid-cols-6">
+              <div>
+                <label className="label">Resource</label>
+                <select
+                  className="input"
+                  value={newBill.resource_type}
+                  onChange={(e) => handleResourceChange(e.target.value)}
+                >
+                  <option value="electricity">Electricity</option>
+                  <option value="water">Water</option>
+                </select>
+              </div>
+              <div>
+                <label className="label">Month</label>
+                <input
+                  type="month"
+                  className="input"
+                  value={newBill.billing_month}
+                  onChange={(e) => setNewBill((p) => ({ ...p, billing_month: e.target.value }))}
+                  required
+                />
+              </div>
+              <div>
+                <label className="label">Reading</label>
+                <input
+                  type="number"
+                  step="any"
+                  min="0"
+                  className="input"
+                  placeholder="0.0"
+                  value={newBill.billed_value}
+                  onChange={(e) => setNewBill((p) => ({ ...p, billed_value: e.target.value }))}
+                  required
+                />
+              </div>
+              <div>
+                <label className="label">Unit</label>
+                <select
+                  className="input"
+                  value={newBill.bill_unit}
+                  onChange={(e) => setNewBill((p) => ({ ...p, bill_unit: e.target.value }))}
+                >
+                  {Object.keys(UNIT_TO_CANONICAL[newBill.resource_type] || {}).map((u) => (
+                    <option key={u} value={u}>{u}</option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label className="label">Source</label>
+                <select
+                  className="input"
+                  value={newBill.source_tag}
+                  onChange={(e) => setNewBill((p) => ({ ...p, source_tag: e.target.value }))}
+                >
+                  {(SOURCE_TAGS[newBill.resource_type] || []).map((s) => (
+                    <option key={s.value} value={s.value}>{s.label}</option>
+                  ))}
+                </select>
+              </div>
+              <div className="flex items-end">
+                <Button type="submit" loading={savingBill} icon={Plus} className="w-full">
+                  Add Bill
+                </Button>
+              </div>
+            </form>
+
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <thead>
                   <tr className="border-b border-line text-xs uppercase tracking-wider text-ink-muted">
                     <th className="pb-3 pr-4">Month</th>
                     <th className="pb-3 pr-4">Resource</th>
+                    <th className="pb-3 pr-4">Source</th>
                     <th className="pb-3 pr-4">Recorded Value</th>
-                    <th className="pb-3 text-right">Correction</th>
+                    <th className="pb-3 text-right">Actions</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-line">
@@ -257,6 +393,9 @@ export default function LatveriaControl() {
                         <Badge tone={b.resource_type === 'electricity' ? 'amber' : 'blue'}>
                           {b.resource_type}
                         </Badge>
+                      </td>
+                      <td className="py-2.5 pr-4">
+                        <Badge tone="neutral">{b.source_tag || 'primary'}</Badge>
                       </td>
                       <td className="py-2.5 pr-4 text-ink-soft">
                         {editingBillId === b.id ? (
@@ -296,10 +435,19 @@ export default function LatveriaControl() {
                             setEditingBillId(b.id);
                             setEditingValue(String(b.billed_value));
                           }}
-                          className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-ink-soft hover:bg-forest-50 hover:text-forest-700"
+                          className="mr-1 inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-ink-soft hover:bg-forest-50 hover:text-forest-700"
                         >
                           <Pencil className="h-3.5 w-3.5" />
                           Correct
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteBill(b.id)}
+                          className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-red-700 hover:bg-red-50"
+                          title="Subtract bill"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                          Subtract
                         </button>
                       </td>
                     </tr>
