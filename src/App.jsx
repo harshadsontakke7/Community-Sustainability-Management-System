@@ -1,0 +1,58 @@
+import { Navigate, Route, Routes } from 'react-router-dom';
+import { ProtectedRoute, PublicOnlyRoute, RoleRedirect } from './components/auth/RouteGuards';
+import DashboardLayout from './components/layout/DashboardLayout';
+import { ROLES } from './lib/constants';
+
+import Landing from './pages/Landing';
+import Login from './pages/Login';
+import Register from './pages/Register';
+import ForgotPassword from './pages/ForgotPassword';
+import Profile from './pages/Profile';
+import { NotFound, ProfileError, Suspended, Unauthorized } from './pages/StatusPages';
+import AdminDashboard from './pages/dashboards/AdminDashboard';
+import ResidentDashboard from './pages/dashboards/ResidentDashboard';
+import CollectorDashboard from './pages/dashboards/CollectorDashboard';
+import Users from './pages/admin/Users';
+
+export default function App() {
+  return (
+    <Routes>
+      {/* Public */}
+      <Route path="/" element={<Landing />} />
+      <Route element={<PublicOnlyRoute />}>
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
+      </Route>
+
+      {/* Status pages */}
+      <Route path="/unauthorized" element={<Unauthorized />} />
+      <Route path="/suspended" element={<Suspended />} />
+      <Route path="/profile-error" element={<ProfileError />} />
+
+      {/* Authenticated app */}
+      <Route element={<ProtectedRoute />}>
+        <Route path="/app" element={<DashboardLayout />}>
+          <Route index element={<RoleRedirect />} />
+          <Route path="profile" element={<Profile />} />
+
+          <Route element={<ProtectedRoute roles={[ROLES.ADMIN]} />}>
+            <Route path="admin" element={<AdminDashboard />} />
+            <Route path="admin/users" element={<Users />} />
+          </Route>
+
+          <Route element={<ProtectedRoute roles={[ROLES.RESIDENT]} />}>
+            <Route path="resident" element={<ResidentDashboard />} />
+          </Route>
+
+          <Route element={<ProtectedRoute roles={[ROLES.COLLECTOR]} />}>
+            <Route path="collector" element={<CollectorDashboard />} />
+          </Route>
+        </Route>
+      </Route>
+
+      <Route path="/home" element={<Navigate to="/" replace />} />
+      <Route path="*" element={<NotFound />} />
+    </Routes>
+  );
+}
