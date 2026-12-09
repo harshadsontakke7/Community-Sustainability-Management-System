@@ -33,6 +33,7 @@ export const NAV_BY_ROLE = {
     { label: 'Overview', to: '/app/collector', icon: LayoutDashboard, end: true },
     { label: 'Routes', icon: Route, soon: true },
     { label: 'Pickups', icon: Trash2, soon: true },
+    { label: 'Initiatives', to: '/app/collector/initiatives', icon: Leaf },
   ],
 };
 

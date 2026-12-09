@@ -4,6 +4,7 @@ import DashboardLayout from './components/layout/DashboardLayout';
 import { ROLES } from './lib/constants';
 
 import Landing from './pages/Landing';
+import Initiatives from './pages/Initiatives';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import ForgotPassword from './pages/ForgotPassword';
@@ -24,6 +25,7 @@ export default function App() {
     <Routes>
       {/* Public */}
       <Route path="/" element={<Landing />} />
+      <Route path="/initiatives" element={<Initiatives />} />
       <Route element={<PublicOnlyRoute />}>
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
@@ -61,6 +63,7 @@ export default function App() {
 
           <Route element={<ProtectedRoute roles={[ROLES.COLLECTOR]} />}>
             <Route path="collector" element={<CollectorDashboard />} />
+            <Route path="collector/initiatives" element={<ChallengesPage />} />
           </Route>
         </Route>
       </Route>

@@ -107,6 +107,7 @@ export default function Landing() {
             <a href="#platform" className="hover:text-forest-600">Platform</a>
             <a href="#how" className="hover:text-forest-600">How it works</a>
             <a href="#roles" className="hover:text-forest-600">Who it’s for</a>
+            <Link to="/initiatives" className="hover:text-forest-600">Initiatives</Link>
           </nav>
           <div className="flex items-center gap-2">
             {isAuthenticated && role ? (
