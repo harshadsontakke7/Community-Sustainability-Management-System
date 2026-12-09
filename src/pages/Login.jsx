@@ -11,7 +11,7 @@ import { isSupabaseConfigured } from '../lib/supabaseClient';
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function Login() {
-  const { signIn } = useAuth();
+  const { signIn, resendOtp } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const [form, setForm] = useState({ email: '', password: '' });
@@ -38,7 +38,17 @@ export default function Login() {
       // Role-based redirect happens via /app → RoleRedirect once the profile loads.
       navigate(location.state?.from?.pathname || '/app', { replace: true });
     } catch (err) {
-      toast.error(err.message || 'Could not sign in');
+      if (err.code === 'email_not_confirmed' || /not confirmed/i.test(err.message || '')) {
+        try {
+          await resendOtp(form.email.trim());
+          toast('Please verify your email first. We sent you a new code.');
+        } catch {
+          toast.error('Please verify your email first.');
+        }
+        navigate('/verify-email', { state: { email: form.email.trim(), justSent: true } });
+      } else {
+        toast.error(err.message || 'Could not sign in');
+      }
     } finally {
       setSubmitting(false);
     }

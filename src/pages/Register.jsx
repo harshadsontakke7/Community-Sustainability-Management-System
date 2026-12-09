@@ -58,8 +58,8 @@ export default function Register() {
         community: form.community.trim(),
       });
       if (needsConfirmation) {
-        toast.success('Account created. Check your email to confirm, then sign in.', { duration: 6000 });
-        navigate('/login', { replace: true });
+        toast.success('Account created. Enter the code we emailed you.');
+        navigate('/verify-email', { replace: true, state: { email: form.email.trim(), justSent: true } });
       } else {
         toast.success('Welcome to VERDEXA');
         navigate('/app', { replace: true });

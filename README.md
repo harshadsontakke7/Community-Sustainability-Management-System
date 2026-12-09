@@ -27,6 +27,24 @@ Stack: React + Vite, Tailwind CSS 3, Supabase (Postgres + Auth), React Router, L
    ```
    Sign out and back in (or refresh) to land on the admin dashboard.
 
+
+### Email OTP verification
+
+New accounts verify with a 6-digit code sent by email (`/verify-email`). Unverified users who try to sign in are sent a fresh code automatically.
+
+Supabase setup (required):
+1. Authentication → Sign In / Providers → Email → **Confirm email ON**.
+2. Authentication → Emails → Templates → **Confirm signup**: replace the body so it shows the code:
+   ```html
+   <h2>Verify your VERDEXA account</h2>
+   <p>Your verification code is:</p>
+   <p style="font-size:28px;font-weight:700;letter-spacing:6px">{{ .Token }}</p>
+   <p>This code expires shortly. If you didn't sign up, ignore this email.</p>
+   ```
+   (If the template still contains `{{ .ConfirmationURL }}` and no `{{ .Token }}`, users get a link and no code.)
+3. Authentication → Emails → SMTP: Supabase's built-in sender is limited to a few emails per hour. Add your own SMTP provider (Resend, Brevo, Gmail app password…) for demos with many users.
+4. Optional: Authentication → Sign In / Providers → Email → set **Email OTP expiration** and length (6 digits recommended).
+
 ### Roles
 
 | Role | Dashboard | Notes |

@@ -16,11 +16,13 @@ export function AuthProvider({ children }) {
   useEffect(() => {
     let active = true;
 
-    supabase.auth.getSession().then(({ data }) => {
-      if (!active) return;
-      setSession(data.session);
-      setInitializing(false);
-    });
+    supabase.auth
+      .getSession()
+      .then(({ data }) => {
+        if (active) setSession(data.session);
+      })
+      .catch((err) => console.error('[VERDEXA] Could not read session', err))
+      .finally(() => active && setInitializing(false));
 
     // Keep this callback synchronous: awaiting Supabase calls inside it can deadlock.
     const { data: listener } = supabase.auth.onAuthStateChange((_event, nextSession) => {
@@ -89,6 +91,17 @@ export function AuthProvider({ children }) {
     return data;
   }, []);
 
+  const verifyOtp = useCallback(async ({ email, token }) => {
+    const { data, error } = await supabase.auth.verifyOtp({ email, token, type: 'signup' });
+    if (error) throw error;
+    return data;
+  }, []);
+
+  const resendOtp = useCallback(async (email) => {
+    const { error } = await supabase.auth.resend({ type: 'signup', email });
+    if (error) throw error;
+  }, []);
+
   const signOut = useCallback(async () => {
     const { error } = await supabase.auth.signOut();
     if (error) throw error;
@@ -128,11 +141,13 @@ export function AuthProvider({ children }) {
       loading: initializing || (Boolean(userId) && resolvedFor !== userId),
       signUp,
       signIn,
+      verifyOtp,
+      resendOtp,
       signOut,
       resetPassword,
       updateProfile,
     }),
-    [session, user, userId, profile, initializing, resolvedFor, signUp, signIn, signOut, resetPassword, updateProfile]
+    [session, user, userId, profile, initializing, resolvedFor, signUp, signIn, verifyOtp, resendOtp, signOut, resetPassword, updateProfile]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
