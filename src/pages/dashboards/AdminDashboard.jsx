@@ -88,12 +88,22 @@ export default function AdminDashboard() {
           )}
         </Card>
 
-        <Card title="Next up" description="Modules arriving soon." className="lg:col-span-2">
+        <Card title="Resource monitoring" description="Live modules & upcoming features." className="lg:col-span-2">
           <ul className="space-y-3 text-sm text-ink-soft">
-            <li>• Waste collection &amp; recycling</li>
-            <li>• Water consumption monitoring</li>
-            <li>• Electricity usage tracking</li>
-            <li>• Sustainability initiatives</li>
+            <li className="flex items-center justify-between">
+              <span>• Water consumption monitoring</span>
+              <Link to="/app/admin/water" className="font-medium text-forest-600 hover:underline">
+                Open →
+              </Link>
+            </li>
+            <li className="flex items-center justify-between">
+              <span>• Electricity usage tracking</span>
+              <Link to="/app/admin/electricity" className="font-medium text-forest-600 hover:underline">
+                Open →
+              </Link>
+            </li>
+            <li>• Waste collection &amp; recycling (Soon)</li>
+            <li>• Sustainability initiatives (Soon)</li>
           </ul>
         </Card>
       </div>

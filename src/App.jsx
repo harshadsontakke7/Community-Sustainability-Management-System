@@ -14,6 +14,8 @@ import AdminDashboard from './pages/dashboards/AdminDashboard';
 import ResidentDashboard from './pages/dashboards/ResidentDashboard';
 import CollectorDashboard from './pages/dashboards/CollectorDashboard';
 import Users from './pages/admin/Users';
+import WaterMonitoring from './pages/resources/WaterMonitoring';
+import ElectricityMonitoring from './pages/resources/ElectricityMonitoring';
 
 export default function App() {
   return (
@@ -41,10 +43,14 @@ export default function App() {
           <Route element={<ProtectedRoute roles={[ROLES.ADMIN]} />}>
             <Route path="admin" element={<AdminDashboard />} />
             <Route path="admin/users" element={<Users />} />
+            <Route path="admin/water" element={<WaterMonitoring />} />
+            <Route path="admin/electricity" element={<ElectricityMonitoring />} />
           </Route>
 
           <Route element={<ProtectedRoute roles={[ROLES.RESIDENT]} />}>
             <Route path="resident" element={<ResidentDashboard />} />
+            <Route path="water" element={<WaterMonitoring />} />
+            <Route path="electricity" element={<ElectricityMonitoring />} />
           </Route>
 
           <Route element={<ProtectedRoute roles={[ROLES.COLLECTOR]} />}>

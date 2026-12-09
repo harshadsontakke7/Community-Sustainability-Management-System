@@ -142,3 +142,81 @@ create policy "Admins update any profile"
 -- 7. Make yourself the first admin -----------------------------
 -- After registering through the app, run (replace the email):
 --   update public.profiles set role = 'admin' where email = 'you@example.com';
+
+-- ============================================================
+-- VERDEXA — Feature 02: Resource Consumption Monitoring
+-- ============================================================
+
+create table if not exists public.resource_entities (
+  id                uuid primary key default gen_random_uuid(),
+  user_id           uuid not null references public.profiles (id) on delete cascade,
+  display_name      text not null,
+  entity_type       text not null check (entity_type in ('household', 'building')),
+  state_code        text not null default 'KA',
+  is_gated_society  boolean not null default false,
+  created_at        timestamptz not null default now()
+);
+
+create index if not exists resource_entities_user_idx on public.resource_entities (user_id);
+
+create table if not exists public.resource_bills (
+  id                  uuid primary key default gen_random_uuid(),
+  entity_id           uuid not null references public.resource_entities (id) on delete cascade,
+  user_id             uuid not null references public.profiles (id) on delete cascade,
+  resource_type       text not null check (resource_type in ('electricity', 'water')),
+  billing_month       text not null,
+  billed_value        double precision not null check (billed_value >= 0),
+  bill_unit           text not null,
+  billing_days        integer not null default 30,
+  source_tag          text not null default 'primary',
+  is_individual_meter boolean not null default true,
+  created_at          timestamptz not null default now()
+);
+
+create index if not exists resource_bills_entity_res_idx
+  on public.resource_bills (entity_id, resource_type, billing_month);
+
+create table if not exists public.resource_limits (
+  id                 uuid primary key default gen_random_uuid(),
+  entity_id          uuid not null references public.resource_entities (id) on delete cascade,
+  user_id            uuid not null references public.profiles (id) on delete cascade,
+  resource_type      text not null check (resource_type in ('electricity', 'water')),
+  monthly_limit_std  double precision not null check (monthly_limit_std > 0),
+  warning_ratio      double precision not null default 0.80,
+  updated_at         timestamptz not null default now(),
+  unique (entity_id, resource_type)
+);
+
+alter table public.resource_entities enable row level security;
+alter table public.resource_bills    enable row level security;
+alter table public.resource_limits   enable row level security;
+
+drop policy if exists "Users manage own entities" on public.resource_entities;
+drop policy if exists "Admins read all entities"    on public.resource_entities;
+create policy "Users manage own entities"
+  on public.resource_entities for all
+  using (auth.uid() = user_id)
+  with check (auth.uid() = user_id);
+create policy "Admins read all entities"
+  on public.resource_entities for select
+  using (public.is_admin());
+
+drop policy if exists "Users manage own bills" on public.resource_bills;
+drop policy if exists "Admins read all bills"    on public.resource_bills;
+create policy "Users manage own bills"
+  on public.resource_bills for all
+  using (auth.uid() = user_id)
+  with check (auth.uid() = user_id);
+create policy "Admins read all bills"
+  on public.resource_bills for select
+  using (public.is_admin());
+
+drop policy if exists "Users manage own limits" on public.resource_limits;
+drop policy if exists "Admins read all limits"    on public.resource_limits;
+create policy "Users manage own limits"
+  on public.resource_limits for all
+  using (auth.uid() = user_id)
+  with check (auth.uid() = user_id);
+create policy "Admins read all limits"
+  on public.resource_limits for select
+  using (public.is_admin());
