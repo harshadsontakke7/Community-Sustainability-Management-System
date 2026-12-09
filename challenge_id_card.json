@@ -1,0 +1,233 @@
+{
+  "card_type": "sustainability_challenge_id_card",
+  "user": {
+    "entity_id": "hh_ka_01",
+    "display_name": "Bengaluru Home (KA)",
+    "entity_type": "household",
+    "state_code": "KA"
+  },
+  "summary": {
+    "signed_up_events_count": 2,
+    "available_events_count": 5,
+    "total_points": 115,
+    "tier": "Contributor",
+    "community_rank": 3,
+    "total_participants": 5
+  },
+  "events": [
+    {
+      "event_key": "plastic-free-market",
+      "title": "Plastic-Free Market Week",
+      "category": "plastic",
+      "summary": "Replace single-use carry bags and takeaway containers with reusable alternatives.",
+      "status": "active",
+      "end_date": "2026-12-31",
+      "signed_up": true,
+      "points_earned": 45,
+      "max_possible_points": 80,
+      "completed_activities": [
+        {
+          "activity_key": "cloth_bag",
+          "label": "Used cloth/jute bag for groceries",
+          "points": 20
+        },
+        {
+          "activity_key": "refill_bottle",
+          "label": "Carried reusable water bottle all week",
+          "points": 25
+        }
+      ],
+      "available_activities": [
+        {
+          "activity_key": "cloth_bag",
+          "label": "Used cloth/jute bag for groceries",
+          "points": 20
+        },
+        {
+          "activity_key": "refill_bottle",
+          "label": "Carried reusable water bottle all week",
+          "points": 25
+        },
+        {
+          "activity_key": "zero_takeaway_plastic",
+          "label": "Avoided single-use plastic food packaging",
+          "points": 35
+        }
+      ],
+      "community_progress": {
+        "current_points": 3420,
+        "goal_points": 5000,
+        "progress_pct": 68.4
+      }
+    },
+    {
+      "event_key": "ac-24-power-saver",
+      "title": "24\u00b0C AC & Peak Power Saver",
+      "category": "electricity",
+      "summary": "Shift heavy appliances off evening peak hours and keep cooling at 24\u00b0C or higher.",
+      "status": "active",
+      "end_date": "2026-12-31",
+      "signed_up": false,
+      "points_earned": 0,
+      "max_possible_points": 75,
+      "completed_activities": [],
+      "available_activities": [
+        {
+          "activity_key": "ac_24c",
+          "label": "Set AC thermostat to 24\u00b0C+",
+          "points": 30
+        },
+        {
+          "activity_key": "standby_off",
+          "label": "Switched off standby plugs overnight",
+          "points": 20
+        },
+        {
+          "activity_key": "offpeak_laundry",
+          "label": "Ran washing machine outside 6\u201310 PM peak",
+          "points": 25
+        }
+      ],
+      "community_progress": {
+        "current_points": 6150,
+        "goal_points": 8000,
+        "progress_pct": 76.9
+      }
+    },
+    {
+      "event_key": "water-wise-household",
+      "title": "Water-Wise Household Challenge",
+      "category": "water",
+      "summary": "Cut daily tap waste, fix dripping fixtures, and reuse RO reject water.",
+      "status": "active",
+      "end_date": "2026-12-31",
+      "signed_up": true,
+      "points_earned": 70,
+      "max_possible_points": 95,
+      "completed_activities": [
+        {
+          "activity_key": "fix_leak",
+          "label": "Checked and fixed tap/flush leaks",
+          "points": 40
+        },
+        {
+          "activity_key": "reuse_ro_water",
+          "label": "Reused RO reject water for mopping/plants",
+          "points": 30
+        }
+      ],
+      "available_activities": [
+        {
+          "activity_key": "fix_leak",
+          "label": "Checked and fixed tap/flush leaks",
+          "points": 40
+        },
+        {
+          "activity_key": "reuse_ro_water",
+          "label": "Reused RO reject water for mopping/plants",
+          "points": 30
+        },
+        {
+          "activity_key": "bucket_wash",
+          "label": "Used bucket instead of hose for vehicle/balcony",
+          "points": 25
+        }
+      ],
+      "community_progress": {
+        "current_points": 4280,
+        "goal_points": 6000,
+        "progress_pct": 71.3
+      }
+    },
+    {
+      "event_key": "daylight-hours-drive",
+      "title": "Natural Daylight & Fan Drive",
+      "category": "electricity",
+      "summary": "Maximize daytime sunlight and clean fan blades for lower lighting/cooling draw.",
+      "status": "active",
+      "end_date": "2026-12-25",
+      "signed_up": false,
+      "points_earned": 0,
+      "max_possible_points": 55,
+      "completed_activities": [],
+      "available_activities": [
+        {
+          "activity_key": "daylight_only",
+          "label": "Kept indoor lights off from 7 AM to 5 PM",
+          "points": 20
+        },
+        {
+          "activity_key": "led_swap",
+          "label": "Replaced remaining CFL/halogen bulb with LED",
+          "points": 35
+        }
+      ],
+      "community_progress": {
+        "current_points": 2100,
+        "goal_points": 4000,
+        "progress_pct": 52.5
+      }
+    },
+    {
+      "event_key": "society-segregation-pledge",
+      "title": "Zero-Plastic Waste Segregation",
+      "category": "plastic",
+      "summary": "Separate clean dry plastic recyclables from wet kitchen waste for society pickup.",
+      "status": "active",
+      "end_date": "2026-12-31",
+      "signed_up": false,
+      "points_earned": 0,
+      "max_possible_points": 55,
+      "completed_activities": [],
+      "available_activities": [
+        {
+          "activity_key": "clean_dry_plastic",
+          "label": "Rinsed and segregated dry plastic waste",
+          "points": 25
+        },
+        {
+          "activity_key": "compost_wet",
+          "label": "Composted or separated wet waste for 7 days",
+          "points": 30
+        }
+      ],
+      "community_progress": {
+        "current_points": 3890,
+        "goal_points": 4500,
+        "progress_pct": 86.4
+      }
+    }
+  ],
+  "community_rankings": [
+    {
+      "rank": 1,
+      "name": "Ananya R. (KA)",
+      "points": 165,
+      "is_current_user": false
+    },
+    {
+      "rank": 2,
+      "name": "Pune Flat 305 (MH)",
+      "points": 130,
+      "is_current_user": false
+    },
+    {
+      "rank": 3,
+      "name": "Bengaluru Home (KA)",
+      "points": 115,
+      "is_current_user": true
+    },
+    {
+      "rank": 4,
+      "name": "Greenwood Block B",
+      "points": 95,
+      "is_current_user": false
+    },
+    {
+      "rank": 5,
+      "name": "Kochi Villa 12 (KL)",
+      "points": 70,
+      "is_current_user": false
+    }
+  ]
+}

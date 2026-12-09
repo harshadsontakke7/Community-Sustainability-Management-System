@@ -1,0 +1,122 @@
+{
+  "tier_rules": [
+    {"min_points": 150, "tier": "Champion"},
+    {"min_points": 60, "tier": "Contributor"},
+    {"min_points": 1, "tier": "Starter"},
+    {"min_points": 0, "tier": "Observer"}
+  ],
+  "events": [
+    {
+      "event_key": "plastic-free-market",
+      "title": "Plastic-Free Market Week",
+      "category": "plastic",
+      "summary": "Replace single-use carry bags and takeaway containers with reusable alternatives.",
+      "status": "active",
+      "end_date": "2026-12-31",
+      "community_goal_points": 5000,
+      "community_current_points": 3420,
+      "activity_rules": {
+        "cloth_bag": {
+          "label": "Used cloth/jute bag for groceries",
+          "points": 20
+        },
+        "refill_bottle": {
+          "label": "Carried reusable water bottle all week",
+          "points": 25
+        },
+        "zero_takeaway_plastic": {
+          "label": "Avoided single-use plastic food packaging",
+          "points": 35
+        }
+      }
+    },
+    {
+      "event_key": "ac-24-power-saver",
+      "title": "24°C AC & Peak Power Saver",
+      "category": "electricity",
+      "summary": "Shift heavy appliances off evening peak hours and keep cooling at 24°C or higher.",
+      "status": "active",
+      "end_date": "2026-12-31",
+      "community_goal_points": 8000,
+      "community_current_points": 6150,
+      "activity_rules": {
+        "ac_24c": {
+          "label": "Set AC thermostat to 24°C+",
+          "points": 30
+        },
+        "standby_off": {
+          "label": "Switched off standby plugs overnight",
+          "points": 20
+        },
+        "offpeak_laundry": {
+          "label": "Ran washing machine outside 6–10 PM peak",
+          "points": 25
+        }
+      }
+    },
+    {
+      "event_key": "water-wise-household",
+      "title": "Water-Wise Household Challenge",
+      "category": "water",
+      "summary": "Cut daily tap waste, fix dripping fixtures, and reuse RO reject water.",
+      "status": "active",
+      "end_date": "2026-12-31",
+      "community_goal_points": 6000,
+      "community_current_points": 4280,
+      "activity_rules": {
+        "fix_leak": {
+          "label": "Checked and fixed tap/flush leaks",
+          "points": 40
+        },
+        "reuse_ro_water": {
+          "label": "Reused RO reject water for mopping/plants",
+          "points": 30
+        },
+        "bucket_wash": {
+          "label": "Used bucket instead of hose for vehicle/balcony",
+          "points": 25
+        }
+      }
+    },
+    {
+      "event_key": "daylight-hours-drive",
+      "title": "Natural Daylight & Fan Drive",
+      "category": "electricity",
+      "summary": "Maximize daytime sunlight and clean fan blades for lower lighting/cooling draw.",
+      "status": "active",
+      "end_date": "2026-12-25",
+      "community_goal_points": 4000,
+      "community_current_points": 2100,
+      "activity_rules": {
+        "daylight_only": {
+          "label": "Kept indoor lights off from 7 AM to 5 PM",
+          "points": 20
+        },
+        "led_swap": {
+          "label": "Replaced remaining CFL/halogen bulb with LED",
+          "points": 35
+        }
+      }
+    },
+    {
+      "event_key": "society-segregation-pledge",
+      "title": "Zero-Plastic Waste Segregation",
+      "category": "plastic",
+      "summary": "Separate clean dry plastic recyclables from wet kitchen waste for society pickup.",
+      "status": "active",
+      "end_date": "2026-12-31",
+      "community_goal_points": 4500,
+      "community_current_points": 3890,
+      "activity_rules": {
+        "clean_dry_plastic": {
+          "label": "Rinsed and segregated dry plastic waste",
+          "points": 25
+        },
+        "compost_wet": {
+          "label": "Composted or separated wet waste for 7 days",
+          "points": 30
+        }
+      }
+    }
+  ]
+}
